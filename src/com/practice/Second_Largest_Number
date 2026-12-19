@@ -1,0 +1,67 @@
+Question: Find the Second Largest Number in an Array
+Problem statement:
+
+Write a Java program to find the second-largest distinct number in an integer array without using built-in sorting methods.
+
+Example 1:
+Input:  {10, 25, 5, 40, 30}
+
+Output: 30
+
+
+Example 2:
+Input:  {10, 10, 5, 8, 8}
+
+Output: 8
+
+
+Your task
+1. Create an integer array.
+2. Find the largest number.
+3. Find the second-largest distinct number.
+4. Print the result.
+5. Handle duplicate numbers and arrays without a second distinct largest value.
+Expected concepts
+- Arrays
+- For loop
+- If-else conditions
+- Variables
+- Comparison operators
+
+Understand the logic
+Initially:
+- largest = smallest possible integer
+- secondLargest = smallest possible integer
+When the loop runs:
+Current number	Largest	Second Largest
+10	10	-∞
+25	25	10
+5	25	10
+40	40	25
+30	40	30
+4. Important concepts to remember
+- numbers.length → Total number of elements.
+- numbers[i] → Access an array element.
+- i++ → Increment loop counter.
+- Integer.MIN_VALUE → Smallest possible integer value.
+- else if → Checks another condition if the first condition is false.
+
+
+1. What is the time complexity of your solution?
+Interview answer:
+
+"The time complexity of my solution is O(n) because I am traversing the array only once using a for loop. For each element, I compare it with the largest and second-largest values. The space complexity is O(1) because I am using only two additional variables, regardless of the array size."
+- Time Complexity: O(n)
+- Space Complexity: O(1)
+2. Can you solve it using only one loop?
+Interview answer:
+
+"Yes, I can solve this problem using only one loop. I initialize two variables, largest and secondLargest, with Integer.MIN_VALUE. Then I traverse the array once. If the current element is greater than the largest, I update secondLargest with the previous largest value and update largest. Otherwise, I check whether the current element is greater than secondLargest and different from largest. If both conditions are true, I update secondLargest."
+3. What happens if all array elements are the same?
+Interview answer:
+
+"If all array elements are the same, there is no second-largest distinct number. For example, if the array contains 10, the largest distinct value is 10, but a second-largest distinct value does not exist. In my program, I handle this situation by checking whether secondLargest is still Integer.MIN_VALUE. If it is, I display 'Second largest number not found'."
+4. Why should we avoid sorting for this problem?
+Interview answer:
+
+"We can solve this problem using sorting, but sorting takes O(n log n) time complexity in the average case for efficient comparison-based sorting algorithms. My approach takes only O(n) time using a single loop. Therefore, my approach is more efficient because it avoids unnecessary sorting and requires constant extra space."
